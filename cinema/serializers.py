@@ -1,6 +1,14 @@
 from rest_framework import serializers
 
-from cinema.models import Actor, CinemaHall, Genre, Movie, MovieSession, Order, Ticket
+from cinema.models import (
+    Actor,
+    CinemaHall,
+    Genre,
+    Movie,
+    MovieSession,
+    Order,
+    Ticket,
+)
 
 
 class CinemaHallSerializer(serializers.ModelSerializer):
