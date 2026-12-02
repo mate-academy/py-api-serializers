@@ -36,8 +36,8 @@ class MovieViewSet(ModelViewSet):
 
     def get_queryset(self) -> QuerySet:
         if self.action in ("list", "retrieve"):
-            return self.queryset.prefetch_related("genres", "actors")
-        return self.queryset
+            return Movie.objects.prefetch_related("genres", "actors")
+        return Movie.objects.all()
 
     def get_serializer_class(self) -> type[serializers.ModelSerializer]:
         if self.action == "list":
@@ -52,15 +52,15 @@ class MovieSessionViewSet(ModelViewSet):
 
     def get_queryset(self) -> QuerySet:
         if self.action == "list":
-            return self.queryset.select_related("movie", "cinema_hall")
+            return MovieSession.objects.select_related("movie", "cinema_hall")
         if self.action == "retrieve":
-            return self.queryset.select_related(
+            return MovieSession.objects.select_related(
                 "movie", "cinema_hall"
             ).prefetch_related(
                 "movie__actors",
                 "movie__genres",
             )
-        return self.queryset
+        return MovieSession.objects.all()
 
     def get_serializer_class(self) -> type[serializers.ModelSerializer]:
         if self.action == "list":
