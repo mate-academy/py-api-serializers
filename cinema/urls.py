@@ -1,6 +1,14 @@
 from django.urls import path, include
-from cinema.views import MovieViewSet, MovieSessionViewSet, ActorViewSet, GenreViewSet, CinemaHallViewSet
+from cinema.views import (
+    MovieViewSet,
+    MovieSessionViewSet,
+    ActorViewSet,
+    GenreViewSet,
+    CinemaHallViewSet
+)
+
 from rest_framework import routers
+
 
 app_name = "cinema"
 
