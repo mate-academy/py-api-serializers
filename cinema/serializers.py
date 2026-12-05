@@ -70,4 +70,10 @@ class MovieSessionsListSerializer(MovieSessionsSerializer):
 
     class Meta:
         model = MovieSession
-        fields = ("id", "show_time", "movie_title", "cinema_hall_name", "capacity")
+        fields = (
+            "id",
+            "show_time",
+            "movie_title",
+            "cinema_hall_name",
+            "capacity",
+        )
