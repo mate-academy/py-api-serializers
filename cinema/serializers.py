@@ -52,8 +52,8 @@ class MovieListSerializer(MovieSerializer):
 
 
 class MovieSessionsSerializer(serializers.ModelSerializer):
-    movie = MovieListSerializer(read_only=True)
     cinema_hall = CinemaHallSerializer(read_only=True)
+    movie = MovieListSerializer(read_only=True)
 
     class Meta:
         model = MovieSession
