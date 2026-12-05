@@ -34,6 +34,12 @@ class MovieSerializer(serializers.ModelSerializer):
         fields = ("id", "title", "description", "duration", "genres", "actors")
 
 
+class MovieCreateUpdateSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Movie
+        fields = ("id", "title", "description", "duration", "genres", "actors")
+
+
 class MovieListSerializer(MovieSerializer):
     genres = serializers.SlugRelatedField(
         many=True,
@@ -54,6 +60,12 @@ class MovieSessionsSerializer(serializers.ModelSerializer):
         fields = ("id", "show_time", "movie", "cinema_hall")
 
 
+class MovieSessionCreateUpdateSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = MovieSession
+        fields = ("id", "show_time", "movie", "cinema_hall")
+
+
 class MovieSessionsListSerializer(MovieSessionsSerializer):
     movie_title = serializers.CharField(
         source="movie.title",
@@ -63,7 +75,7 @@ class MovieSessionsListSerializer(MovieSessionsSerializer):
         source="cinema_hall.name",
         read_only=True,
     )
-    capacity = serializers.IntegerField(
+    cinema_hall_capacity = serializers.IntegerField(
         source="cinema_hall.capacity",
         read_only=True,
     )
@@ -75,5 +87,5 @@ class MovieSessionsListSerializer(MovieSessionsSerializer):
             "show_time",
             "movie_title",
             "cinema_hall_name",
-            "capacity",
+            "cinema_hall_capacity",
         )

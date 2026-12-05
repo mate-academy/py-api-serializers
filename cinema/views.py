@@ -5,8 +5,10 @@ from cinema.serializers import (
     ActorSerializer,
     CinemaHallSerializer,
     GenreSerializer,
+    MovieCreateUpdateSerializer,
     MovieListSerializer,
     MovieSerializer,
+    MovieSessionCreateUpdateSerializer,
     MovieSessionsListSerializer,
     MovieSessionsSerializer,
 )
@@ -33,30 +35,17 @@ class MoviesViewSet(viewsets.ModelViewSet):
 
     def get_queryset(self):
         queryset = self.queryset
-        if self.action == "list":
+        if self.action in ("list", "retrieve"):
             queryset = queryset.prefetch_related("genres", "actors")
         return queryset
 
     def get_serializer_class(self):
         if self.action == "list":
             return MovieListSerializer
-        return MovieSerializer
+        elif self.action == "retrieve":
+            return MovieSerializer
 
-
-# class MovieSessionsViewSet(viewsets.ModelViewSet):
-#     queryset = MovieSession.objects.all()
-#     serializer_class = MovieSessionsSerializer
-
-#     def get_queryset(self):
-#         queryset = self.queryset
-#         if self.action == "list":
-#             queryset = queryset.prefetch_related()
-#         return queryset
-
-#     def get_serializer_class(self):
-#         if self.action == "list":
-#             return MovieSessionsListSerializer
-#         return MovieSessionsSerializer
+        return MovieCreateUpdateSerializer
 
 
 class MovieSessionsViewSet(viewsets.ModelViewSet):
@@ -66,7 +55,7 @@ class MovieSessionsViewSet(viewsets.ModelViewSet):
     def get_queryset(self):
         queryset = self.queryset
 
-        if self.action == "list":
+        if self.action in ("list", "retrieve"):
             queryset = queryset.select_related("cinema_hall")
 
         return queryset
@@ -74,5 +63,6 @@ class MovieSessionsViewSet(viewsets.ModelViewSet):
     def get_serializer_class(self):
         if self.action == "list":
             return MovieSessionsListSerializer
-
-        return MovieSessionsSerializer
+        elif self.action == "retrieve":
+            return MovieSessionsSerializer
+        return MovieSessionCreateUpdateSerializer
