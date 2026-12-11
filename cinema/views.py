@@ -43,7 +43,9 @@ class MovieViewSet(viewsets.ModelViewSet):
 
 
 class MovieSessionViewSet(viewsets.ModelViewSet):
-    queryset = MovieSession.objects.select_related()
+    queryset = MovieSession.objects.select_related(
+        "movie", "cinema_hall"
+    ).prefetch_related("movie__genres", "movie__actors")
     serializer_class = MovieSessionSerializer
 
     def get_serializer_class(self) -> type[Serializer]:
